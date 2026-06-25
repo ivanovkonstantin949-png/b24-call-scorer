@@ -1,0 +1,10 @@
+services:
+  call-scorer:
+    build: .
+    container_name: b24-call-scorer
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file: .env
+    volumes:
+      - ./sa.json:/app/sa.json:ro
